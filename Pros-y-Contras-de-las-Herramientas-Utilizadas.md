@@ -1,0 +1,30 @@
+Te ofrecemos una visión general de las herramientas que hemos empleado en nuestro proyecto: **Kraken** y **Playwright**. Explorarás los aspectos positivos y negativos de cada herramienta, lo que te ayudará a comprender mejor su idoneidad para diferentes contextos y requisitos de prueba.
+
+## Kraken
+Pros:
+1. Permite probar interacciones entre diferentes plataformas y dispositivos, incluidas aplicaciones web y móviles. Esto nos permite a los desarrolladores garantizar el comportamiento correcto de aplicaciones multiplataforma y multi-dispositivo.
+2. Tiene la capacidad de generar datos aleatorios con FakerJS que facilita la creación de escenarios de prueba más variados y exhaustivos, lo que puede mejorar la calidad de las pruebas.
+3. La posibilidad de implementar Kraken 2.0 en la nube permite su integración en pipelines CI/CD lo que acelera el proceso de desarrollo y despliegue de aplicaciones.
+4. Permite a los usuarios extraer capturas de la interfaz de usuario de las aplicaciones Android en cualquier momento durante la ejecución de las pruebas, lo que facilita la comprensión de la jerarquía de componentes de la interfaz de usuario.
+5. Siendo una herramienta de código abierto, Kraken 2.0 está públicamente disponible en GitHub. Esto fomenta la colaboración y la mejora impulsada por la comunidad de la herramienta.
+
+Contras:
+1. Aunque Kraken 2.0 ofrece soporte para pruebas entre dispositivos Android y navegadores web, actualmente está limitado a dispositivos Android, lo que puede ser una restricción para proyectos que también requieren pruebas en dispositivos iOS.
+2. Configurar y comenzar a usar Kraken 2.0 puede requerir un tiempo y esfuerzo significativos, especialmente para aquellos que no estamos familiarizados con NodeJS o las herramientas de prueba de automatización.
+3. La dependencia de bibliotecas externas como FakerJS y Appium puede introducir riesgos potenciales de compatibilidad o estabilidad, especialmente si estas bibliotecas no se actualizan regularmente o se retiran del desarrollo activo.
+4. Aunque se proporciona documentación y ejemplos para Kraken 2.0, puede haber áreas donde la documentación es insuficiente o poco clara.
+5. La creación y ejecución de escenarios de prueba en Kraken 2.0 requiere conocimientos básicos de programación, generando una barrera para aquellos que no tienen experiencia en desarrollo de software o pruebas automatizadas.
+6. A pesar de que solo se requieran pruebas en aplicaciones web, es necesario tener instalado el adb de Android.
+
+## Playwright
+Pros:
+1. Ofrece soporte para varios navegadores web populares, incluyendo Chrome, Firefox, y Safari, permitiendo probar sus aplicaciones en diferentes entornos.
+2. Proporciona una API intuitiva y fácil de usar que nos permite escribir pruebas con menos código.
+3. Capacidad de grabar acciones de usuario y reproducirlas posteriormente facilita la creación y depuración de pruebas automatizadas, permitiendonos detectar y corregir problemas de manera más rápida.
+4. Ofrece la capacidad de interceptar y simular solicitudes de red.
+5. Compatible con pruebas en dispositivos móviles.
+
+Contras:
+1. Tiene una curva de aprendizaje inicial pronunciada debido a su amplia funcionalidad y complejidad.
+2. Las pruebas automatizadas creadas con Playwright requieren una cantidad significativa de recursos de hardware, especialmente al ejecutar pruebas en paralelo o en entornos de CI/CD.
+3. Requiere de nuestra atención constante para mantener las pruebas actualizadas y funcionando.
