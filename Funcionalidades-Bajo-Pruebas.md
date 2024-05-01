@@ -1,5 +1,3 @@
-# Introducción a las Funcionalidades Bajo Pruebas
-
 En esta sección, exploraremos las funcionalidades fundamentales que hemos sometido a pruebas exhaustivas como parte de nuestro proyecto de desarrollo web. Cada una de estas funcionalidades desempeña un papel vital en la experiencia del usuario y en el funcionamiento general del sitio. Desde la creación y publicación de contenido hasta la gestión de usuarios y etiquetas, estas características son la columna vertebral de nuestra plataforma.
 
 ## Post
