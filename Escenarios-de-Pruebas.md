@@ -1,7 +1,7 @@
 Descubre los 20 escenarios de pruebas que hemos desarrollado para garantizar la calidad y el rendimiento de nuestro sistema. 
 
 ### Post
-* Crear una publicación y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
+**1)** Crear una publicación y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
 ```gherkin
 Feature: Create and update Posts
 
@@ -19,7 +19,7 @@ Feature: Create and update Posts
     Then I should see the post title "$$name_1" and a banner with text "This post is for subscribers only"
 ```
 
-* Crear una publicación y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores pagos.
+**2)** Crear una publicación y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores pagos.
 ```gherkin
 Feature: Create and update Posts
 
@@ -36,7 +36,7 @@ Feature: Create and update Posts
     And I wait for 2 seconds
     Then I should see the post title "$$name_1" and a banner with text "This post is for paying subscribers only"
 ```
-* Crear una publicación, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
+**3)** Crear una publicación, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
 ```gherkin
 Feature: Create and update Posts
 
@@ -55,7 +55,7 @@ Feature: Create and update Posts
     And I navigate to the old post url
     And I should see a "Page not found" error and an error code 404
 ```
-* Crear una publicación y actualizarla con inyección de código para verificar los cambios.
+**4)** Crear una publicación y actualizarla con inyección de código para verificar los cambios.
 ```gherkin
 Feature: Create and update Posts
 
@@ -73,7 +73,7 @@ Feature: Create and update Posts
     Then I should see the post title "$$name_1" and content "$$name_2"
     And I should see the post with a "h1" element with id "$$name_3" and text "$$name_4"
 ```
-* Crear una publicación y luego despublicarla, lo que debería impedir verla.
+**5)** Crear una publicación y luego despublicarla, lo que debería impedir verla.
 ```gherkin
 Feature: Create and update Posts
 
@@ -92,7 +92,7 @@ Feature: Create and update Posts
     Then I should see a "Page not found" error and an error code 404
 ```
 
-* Crear una publicación y luego eliminarla, lo que no debería permitir verla.
+**6)** Crear una publicación y luego eliminarla, lo que no debería permitir verla.
 ```gherkin
 Feature: Create and update Posts
 
@@ -114,7 +114,7 @@ Feature: Create and update Posts
 ```
 
 ### Members
-* Crear un nuevo miembro y verificar que se visualice correctamente su información en la lista de miembros.
+**7)** Crear un nuevo miembro y verificar que se visualice correctamente su información en la lista de miembros.
 ```gherkin
 Feature: Create and view members
 
@@ -131,7 +131,7 @@ Feature: Create and view members
     And I wait for 2 seconds
     Then I should see the detailed information of the created member.
 ```
-* Editar un miembro desde el link de _Impersonate_.
+**8)** Editar un miembro desde el link de _Impersonate_.
 ```gherkin
 Feature: Edit and view members
 
@@ -151,7 +151,7 @@ Feature: Edit and view members
     And I return and refresh the memebers list in the administration panel
     Then I should see the member without name "$$name_2" and email "$$email"
 ```
-* Eliminar un miembro y verificar que se restringe su ingreso posteriormente.
+**9)** Eliminar un miembro y verificar que se restringe su ingreso posteriormente.
 ```gherkin
 Feature: Delete member
   @user1 @web
@@ -172,7 +172,7 @@ Feature: Delete member
 ```
 
 ### Tags
-* Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
+**10)** Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Create multiple Post with the same Tag
 
@@ -194,7 +194,7 @@ Feature: Create multiple Post with the same Tag
     And I wait for 2 seconds
     Then I should see a the 4 Posts that I created initially with their respective titles
 ```
-* Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
+**11)** Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
 
 ```gherkin
 Feature: Create a tag and associate it with multiple posts 
@@ -218,7 +218,7 @@ Feature: Create a tag and associate it with multiple posts
     And I wait for 2 seconds
     Then I should see a the 4 Posts that I created initially with their respective titles
 ```
-* La edición de un tag dentro de un post debería verse reflejado en el listado de posts (**Funcionalidades**: login, crear post, editar post, listar tags, filtrar post por tags)
+**12)** La edición de un tag dentro de un post debería verse reflejado en el listado de posts (**Funcionalidades**: login, crear post, editar post, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Edit a tag from a post
 
@@ -241,7 +241,7 @@ Feature: Edit a tag from a post
     Then I should see a the Posts that I edited previously
 ```
 
-* Al crear un post con un tag, y luego borrar el tag desde el listado de tags, debería actualizarse la información del post, mostrando que no tiene tags asociados (**Funcionalidades**: login, crear post, borrar tags, listar posts, ver el detalle de un post)
+**13)** Al crear un post con un tag, y luego borrar el tag desde el listado de tags, debería actualizarse la información del post, mostrando que no tiene tags asociados (**Funcionalidades**: login, crear post, borrar tags, listar posts, ver el detalle de un post)
 ```gherkin
 Feature: Delete tags of a post
 
@@ -261,7 +261,7 @@ Feature: Delete tags of a post
     And I wait for 2 seconds
     Then I should see that the post has no tags
 ```
-* Al crear un post con un tag, y luego editar el nombre del tag desde la vista del listado de tags, debería actualizarse la información del post, mostrando el nuevo nombre del tag (**Funcionalidades**: login, crear post, editar tags, listar posts, ver el detalle de un post)
+**14)** Al crear un post con un tag, y luego editar el nombre del tag desde la vista del listado de tags, debería actualizarse la información del post, mostrando el nuevo nombre del tag (**Funcionalidades**: login, crear post, editar tags, listar posts, ver el detalle de un post)
 ```gherkin
 Feature: Edit the tags of a post
 
@@ -284,7 +284,7 @@ Feature: Edit the tags of a post
 
 ### Page
 
-* Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores
+**15)** Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores
 ```gherkin
 Feature: Create and update Page
 
@@ -302,7 +302,7 @@ Feature: Create and update Page
     Then I should see the page title "$$name_1" and a banner with text "This page is for subscribers only"
 ```
 
-* Crear una página y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores pagos.
+**16)** Crear una página y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores pagos.
 ```gherkin
 Feature: Create and update Page
 
@@ -320,7 +320,7 @@ Feature: Create and update Page
     Then I should see the page title "$$name_1" and a banner with text "This page is for paying subscribers only"
 ```
 
-* Crear una página, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
+**17)** Crear una página, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
 ```gherkin
 Feature: Create and update Page
 
@@ -339,7 +339,7 @@ Feature: Create and update Page
     And I navigate to the old page url
     And I should see a "Page not found" error and an error code 404
 ```
-* Crear una página y actualizarla con inyección de código para verificar los cambios.
+**18)** Crear una página y actualizarla con inyección de código para verificar los cambios.
 ```gherkin
 Feature: Create and update Page
 
@@ -357,7 +357,7 @@ Feature: Create and update Page
     Then I should see the page title "$$name_1" and content "$$name_2"
     And I should see the page with a "h1" element with id "$$name_3" and text "$$name_4"
 ```
-* Crear una página y luego darla de baja, lo que debería impedir verla.
+**19)** Crear una página y luego darla de baja, lo que debería impedir verla.
 ```gherkin
 Feature: Create and update Page
 
@@ -376,7 +376,7 @@ Feature: Create and update Page
     Then I should see a "Page not found" error and an error code 404
 ```
 
-* Crear una página y luego eliminarla, lo que no debería permitir verla.
+**20)** Crear una página y luego eliminarla, lo que no debería permitir verla.
 ```gherkin
 Feature: Create and update Page
 
