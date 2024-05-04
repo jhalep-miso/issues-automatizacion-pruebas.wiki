@@ -173,29 +173,6 @@ Feature: Create and view members
     And I wait for 2 seconds
     Then I should see the detailed information of the created member.
 ```
-* Editar un miembro creado con datos válidos y verificar que se visualicen los cambios hechos.
-```gherkin
-Feature: Edit and view members
-
-  @user1 @web
-  Scenario: Edit a member and view their updated information on the members list
-    Given I Login with "<EMAIL>" and "<PASSWORD>"
-    And I wait for 2 seconds
-    And I navigate to the members list
-    And I create a new member with name "$name1" and email "$email"
-    And I wait for 2 seconds
-    And I navigate to the members list
-    And I navigate to the created member
-    When I edit the member name with empty string
-    And I wait for 2 seconds
-    And I navigate to the members list
-    Then I should see the member without name and email "$$email"
-    When I navigate to the created member
-    And I edit the member with name "$name_1" and email "$email"
-    And I wait for 2 seconds
-    And I navigate to the members list
-    Then I should see the member with name "$$name_1" and email "$$email"
-```
 * Editar un miembro desde el link de _Impersonate_.
 ```gherkin
 Feature: Edit and view members
@@ -235,8 +212,6 @@ Feature: Delete member
     And I navigate to the Impersonate link in another tab
     Then I should see a message error which say Could not sign in. Login link expired
 ```
-* Escenario
-
 
 ### Tags
 * Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
