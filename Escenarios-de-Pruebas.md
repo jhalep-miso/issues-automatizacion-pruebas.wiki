@@ -349,7 +349,8 @@ Feature: Edit the tags of a post
     Then I should see a that the post has a tag with name "$$nane_4"
 ```
 
-Page
+## Page
+
 * Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
 ```gherkin
 Feature: Create and update Page
@@ -367,55 +368,139 @@ Feature: Create and update Page
     And I wait for 2 seconds
     Then I should see the post title "$$name_1" and a banner with text "This page is for subscribers only"
 ```
-* Escenario
-* Escenario
-* Escenario
-* Escenario
 
-Profile
+* Crear una página y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores pagos.
+```gherkin
+Feature: Create and update Page
 
-* **Cierre de Sesión Exitoso:**
+  @user1 @web
+  Scenario: Create a post and update the access to Paid-members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I wait for 2 seconds
+    And I update the created page access to "Paid-members only"
+    And I navigate to the created page
+    And I wait for 2 seconds
+    Then I should see the post title "$$name_1" and a banner with text "This page is for paying subscribers only"
+```
 
-Dado que soy un usuario autenticado.
-Cuando selecciono la opción de cerrar sesión en el sitio web.
-Entonces debería ser redirigido a la página de inicio de sesión.
-Y no debería poder acceder a ninguna página protegida sin iniciar sesión nuevamente.
+* Crear una page, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
+```gherkin
+Feature: Create and update Page
 
-* **Cambio de Contraseña Fallido - Confirmación Incorrecta:**
+  @user1 @web
+  Scenario: Create a page and change the url to then verify it is being changed and the old url is no longer valid
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    When I update the page url to the slug of "$name_3"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    Then I should see the page title "$$name_1" and content "$$name_2"
+    And I wait for 2 seconds
+    And I navigate to the old post url
+    And I should see a "Page not found" error and an error code 404
+```
+* Crear una página y actualizarla con inyección de código para verificar los cambios.
+```gherkin
+Feature: Create and update Page
 
-Dado que soy un usuario registrado.
-Cuando accedo a la sección de configuración de cuenta o perfil.
-Y selecciono la opción de cambiar contraseña.
-Entonces ingreso mi contraseña actual correctamente.
-Y ingreso una nueva contraseña.
-Y ingreso una confirmación de contraseña diferente a la nueva contraseña.
-Y guardo los cambios realizados.
-Entonces debería ver un mensaje de error indicando que la confirmación de la contraseña no coincide.
+  @user1 @web
+  Scenario: Create a post and update it with code injection and verify the changes
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I update the created post code injection with a "h1" element with id "$name_3" and text "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I wait for 2 seconds
+    Then I should see the page title "$$name_1" and content "$$name_2"
+    And I should see the page with a "h1" element with id "$$name_3" and text "$$name_4"
+```
+* Crear una página y luego darla de baja, lo que debería impedir verla.
+```gherkin
+Feature: Create and update Page
 
-* **Cambio de Contraseña Fallido - Contraseña Incorrecta:**
+  @user1 @web
+  Scenario: Create a page and unpublish it should not allow to see it
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I should see the page title "$$name_1" and content "$$name_2"
+    When I unpublish the created page
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I wait for 2 seconds
+    Then I should see a "Page not found" error and an error code 404
+```
 
-Dado que soy un usuario registrado.
-Cuando accedo a la sección de configuración de cuenta o perfil.
-Y selecciono la opción de cambiar contraseña.
-Entonces ingreso una contraseña actual incorrecta.
-Y ingreso una nueva contraseña y la confirmo.
-Y guardo los cambios realizados.
-Entonces debería ver un mensaje de error indicando que la contraseña actual es incorrecta.
+* Crear una página y luego eliminarla, lo que no debería permitir verla.
+```gherkin
+Feature: Create and update Page
 
-* **Cambio de Contraseña Exitoso - Usuario Registrado:**
+  @user1 @web
+  Scenario: Create a page and delete it should not allow to see it
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I should see the page title "$$name_1" and content "$$name_2"
+    When I delete the created page
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I wait for 2 seconds
+    Then I should see a "Page not found" error and an error code 404
+    And I navigate to the list of pages
+    And I should not see the page in the list of pages
+```
 
-Dado que soy un usuario registrado.
-Cuando accedo a la sección de configuración de cuenta o perfil.
-Y selecciono la opción de cambiar contraseña.
-Entonces ingreso mi contraseña actual y la nueva contraseña.
-Y confirmo la nueva contraseña.
-Y guardo los cambios realizados.
-Entonces debería ver un mensaje de confirmación de que mi contraseña ha sido cambiada exitosamente.
+* Crear una página y luego actualizar el título y el contenido, verificando los cambios.
+```gherkin
+Feature: Create and update Page
 
-* **Actualización de Información de Perfil:**
+  @user1 @web
+  Scenario: Create a page and update the title and content and verify the changes
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I should see the page title "$$name_1" and content "$$name_2"
+    When I update the created page with title "$name_3" and content "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I wait for 2 seconds
+    Then I should see the page title "$$name_2" and content "$$name_4"
+```
 
-Dado que soy un usuario autenticado.
-Cuando accedo a la sección de perfil de usuario.
-Entonces modifico alguno de los campos de información personal.
-Y guardo los cambios realizados.
-Entonces debería ver un mensaje de confirmación de que mi perfil ha sido actualizado correctamente.
+* Crear una página y luego actualizar el título y el contenido, para luego restaurar a la última versión publicada.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a page and update the title and content and then restore to the last published version
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I should see the post title "$$name_1" and content "$$name_2"
+    And I update the created post with title "$name_3" and content "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    And I wait for 2 seconds
+    And I should see the page title "$$name_2" and content "$$name_4"
+    When I restore the page to the last publised version
+    Then I should see the page title "$$name_1" and content "$$name_2"
+```
+
