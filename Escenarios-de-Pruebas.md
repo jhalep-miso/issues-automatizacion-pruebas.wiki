@@ -92,6 +92,69 @@ Feature: Create and update Posts
     Then I should see a "Page not found" error and an error code 404
 ```
 
+
+
+* Crear una publicación y luego eliminarla, lo que no debería permitir verla.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and delete it should not allow to see it
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I should see the post title "$$name_1" and content "$$name_2"
+    When I delete the created post
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see a "Page not found" error and an error code 404
+    And I navigate to the list of posts
+    And I should not see the post in the list of posts
+```
+
+* Crear una publicación y luego actualizar el título y el contenido, verificando los cambios.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and update the title and content and verify the changes
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I should see the post title "$$name_1" and content "$$name_2"
+    When I update the created post with title "$name_3" and content "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$name_2" and content "$$name_4"
+```
+
+* Crear una publicación y luego actualizar el título y el contenido, para luego restaurar a la última versión publicada.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and update the title and content and then restore to the last published version
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I should see the post title "$$name_1" and content "$$name_2"
+    And I update the created post with title "$name_3" and content "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I wait for 2 seconds
+    And I should see the post title "$$name_2" and content "$$name_4"
+    When I restore the post to the last publised version
+    Then I should see the post title "$$name_1" and content "$$name_2"
+```
+
 ### Members
 * Crear un nuevo miembro y verificar que se visualice correctamente su información en la lista de miembros.
 ```gherkin
