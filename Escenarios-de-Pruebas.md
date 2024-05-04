@@ -158,7 +158,7 @@ Feature: Create and update Posts
 ### Members
 * Crear un nuevo miembro y verificar que se visualice correctamente su información en la lista de miembros.
 ```gherkin
-Feature: Create and view Members
+Feature: Create and view members
 
   @user1 @web
   Scenario: Create a member and display it on the members list
@@ -169,11 +169,30 @@ Feature: Create and view Members
     And I wait for 2 seconds
     And I navigate to the members list
     Then I should see the member with name "$$name_1" and email "$$email"
-    And I navigate to the created member
+    When I navigate to the created member
     And I wait for 2 seconds
-    And I should see the detailed information of the created member.
+    Then I should see the detailed information of the created member.
 ```
-* Escenario
+* Editar un miembro creado con datos válidos y verificar que se visualicen los cambios hechos.
+```gherkin
+Feature: Edit and view members
+
+  @user1 @web
+  Scenario: Edit a member and view their updated information on the members list
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I navigate to the members list
+    And I navigate to the created member
+    When I edit the member name with empty string
+    And I wait for 2 seconds
+    And I navigate to the members list
+    Then I should see the member without name and email "$$email"
+    When I navigate to the created member
+    And I edit the member with name "$name_1" and email "$email"
+    And I wait for 2 seconds
+    And I navigate to the members list
+    Then I should see the member with name "$$name_1" and email "$$email"
+```
 * Escenario
 * Escenario
 * Escenario
