@@ -101,7 +101,28 @@ Members
 
 
 Tags
-* Escenario
+* Crear 3 post
+```gherkin
+Feature: Create multiple Post with the same Tag
+
+  @user1 @web
+  Scenario: Create a post and unpublish it should not allow to see it
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and label "$name_3"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I wait for 2 seconds
+    And I navigate to the tag list
+    And I should see a tag with name "$$name_3" mentioning that it has "4 Posts" associated with said tag
+    When I click on the "4 Posts" link
+    And I wait for 2 seconds
+    Then I should see a the 4 Posts that I created initially with their respective titlwes
+```
 * Escenario
 * Escenario
 * Escenario
