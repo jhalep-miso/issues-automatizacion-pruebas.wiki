@@ -221,7 +221,7 @@ Feature: Edit and view members
 
 
 ### Tags
-* Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (Funcionalidades: login, crear post, crear tag, listar tags, filtrar post por tags)
+* Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Create multiple Post with the same Tag
 
@@ -243,7 +243,7 @@ Feature: Create multiple Post with the same Tag
     And I wait for 2 seconds
     Then I should see a the 4 Posts that I created initially with their respective titles
 ```
-* Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag (Funcionalidades: login, crear post, crear tag, listar tags, filtrar post por tags)
+* Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
 
 ```gherkin
 Feature: Create a tag and associate it with multiple posts 
@@ -267,7 +267,7 @@ Feature: Create a tag and associate it with multiple posts
     And I wait for 2 seconds
     Then I should see a the 4 Posts that I created initially with their respective titles
 ```
-* La edición de un tag dentro de un post debería verse reflejado en el listado de posts (Funcionalidades: login, crear post, editar post, listar tags, filtrar post por tags)
+* La edición de un tag dentro de un post debería verse reflejado en el listado de posts (**Funcionalidades**: login, crear post, editar post, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Edit a tag from a post
 
@@ -290,7 +290,7 @@ Feature: Edit a tag from a post
     Then I should see a the Posts that I edited previously
 ```
 
-* Al crear un post con un tag, y luego borrar el tag desde el listado de tags, debería actualizarse la información del post, mostrando que no tiene tags asociados
+* Al crear un post con un tag, y luego borrar el tag desde el listado de tags, debería actualizarse la información del post, mostrando que no tiene tags asociados (**Funcionalidades**: login, crear post, borrar tags, listar posts, ver el detalle de un post)
 ```gherkin
 Feature: Delete tags of a post
 
@@ -309,6 +309,26 @@ Feature: Delete tags of a post
     When I click on the post with title "$$name_1"
     And I wait for 2 seconds
     Then I should see a the post has no tags
+```
+* Al crear un post con un tag, y luego editar el nombre del tag desde la vista del listado de tags, debería actualizarse la información del post, mostrando el nuevo nombre del tag (**Funcionalidades**: login, crear post, editar tags, listar posts, ver el detalle de un post)
+```gherkin
+Feature: Edit the tags of a post
+
+  @user1 @web
+  Scenario: If we create a post with a tag, and then edit the name said tag from the list of tags, we should see that the post information got updated, showing that the new tag name on its tag list
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and tag "$name_3"
+    And I wait for 2 seconds
+    And I navigate to the tag list
+    And I wait for 2 seconds
+    And I should see a tag with name "$$name_3" mentioning that it has "1 Posts" associated with said tag
+    And I edit the tag's name with another one "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the post lists
+    When I click on the post with title "$$name_1"
+    And I wait for 2 seconds
+    Then I should see a tag with name "$$nane_4"
 ```
 
 * Escenario
