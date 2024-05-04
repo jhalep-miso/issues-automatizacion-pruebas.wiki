@@ -308,7 +308,7 @@ Feature: Delete tags of a post
     And I navigate to the post lists
     When I click on the post with title "$$name_1"
     And I wait for 2 seconds
-    Then I should see a the post has no tags
+    Then I should see that the post has no tags
 ```
 * Al crear un post con un tag, y luego editar el nombre del tag desde la vista del listado de tags, debería actualizarse la información del post, mostrando el nuevo nombre del tag (**Funcionalidades**: login, crear post, editar tags, listar posts, ver el detalle de un post)
 ```gherkin
@@ -328,10 +328,8 @@ Feature: Edit the tags of a post
     And I navigate to the post lists
     When I click on the post with title "$$name_1"
     And I wait for 2 seconds
-    Then I should see a tag with name "$$nane_4"
+    Then I should see a that the post has a tag with name "$$nane_4"
 ```
-
-* Escenario
 
 Page
 * Escenario
