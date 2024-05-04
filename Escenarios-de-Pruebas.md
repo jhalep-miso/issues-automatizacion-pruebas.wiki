@@ -121,7 +121,7 @@ Feature: Create multiple Post with the same Tag
     And I should see a tag with name "$$name_3" mentioning that it has "4 Posts" associated with said tag
     When I click on the "4 Posts" link
     And I wait for 2 seconds
-    Then I should see a the 4 Posts that I created initially with their respective titlwes
+    Then I should see a the 4 Posts that I created initially with their respective titles
 ```
 * Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag
 
@@ -145,7 +145,7 @@ Feature: Create a tag and associate it with multiple posts
     And I should see a tag with name "$$name_3" mentioning that it has "4 Posts" associated with said tag
     When I click on the "4 Posts" link
     And I wait for 2 seconds
-    Then I should see a the 4 Posts that I created initially with their respective titlwes
+    Then I should see a the 4 Posts that I created initially with their respective titles
 ```
 * Escenario
 * Escenario
