@@ -350,7 +350,23 @@ Feature: Edit the tags of a post
 ```
 
 Page
-* Escenario
+* Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
+```gherkin
+Feature: Create and update Page
+
+  @user1 @web
+  Scenario: Create a post and update the access to Members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new page with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created page
+    When I wait for 2 seconds
+    And I update the created page access to "Members only"
+    And I navigate to the created page
+    And I wait for 2 seconds
+    Then I should see the post title "$$name_1" and a banner with text "This page is for subscribers only"
+```
 * Escenario
 * Escenario
 * Escenario
