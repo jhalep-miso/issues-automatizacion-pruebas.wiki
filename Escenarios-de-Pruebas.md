@@ -207,13 +207,13 @@ Feature: Create multiple Post with the same Tag
   Scenario: Create 4 posts with the same tag and validate that the same 4 posts are listed when filtering by tag
     Given I Login with "<EMAIL>" and "<PASSWORD>"
     And I wait for 2 seconds
-    And I create a new post with title "$name_1", content "$name_2" and label "$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$name_3"
     And I wait for 2 seconds
-    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$$name_3"
     And I wait for 2 seconds
-    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$$name_3"
     And I wait for 2 seconds
-    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$$name_3"
     And I wait for 2 seconds
     And I navigate to the tag list
     And I should see a tag with name "$$name_3" mentioning that it has "4 Posts" associated with said tag
@@ -231,13 +231,13 @@ Feature: Create a tag and associate it with multiple posts
     Given I Login with "<EMAIL>" and "<PASSWORD>"
     And I wait for 2 seconds
     And I create a new tag with label "$name_3"
-    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$$name_3"
     And I wait for 2 seconds
-    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$$name_3"
     And I wait for 2 seconds
-    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$$name_3"
     And I wait for 2 seconds
-    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and tag "$$name_3"
     And I wait for 2 seconds
     And I navigate to the tag list
     And I should see a tag with name "$$name_3" mentioning that it has "4 Posts" associated with said tag
@@ -245,7 +245,28 @@ Feature: Create a tag and associate it with multiple posts
     And I wait for 2 seconds
     Then I should see a the 4 Posts that I created initially with their respective titles
 ```
-* Escenario
+* La edición de un tag dentro de un post debería verse reflejado en el listado de posts (Funcionalidades: login, crear post, editar post, listar tags, filtrar post por tags)
+```gherkin
+Feature: Edit a tag from a post
+
+  @user1 @web
+  Scenario: If we replace the tag of an exisiting post by another one, the change should be reflected when listing the posts
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and tag "$name_3"
+    And I wait for 2 seconds
+    And I navigate to the tag list
+    And I wait for 2 seconds
+    And I should see a tag with name "$$name_3" mentioning that it has "1 Posts" associated with said tag
+    And I wait for 2 seconds
+    And I edit the previously created post, replacing the tag "$$name_3" by a new tag "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the tag list
+    And I should see a tag with name "$$name_4" mentioning that it has "1 Posts" associated with said tag, and I should see another tag with name "$$name_3" mentioning that it has "0 Posts" associated with it
+    When I click on the "1 Posts" link
+    And I wait for 2 seconds
+    Then I should see a the Posts that I edited previously
+```
 
 * Escenario
 * Escenario
