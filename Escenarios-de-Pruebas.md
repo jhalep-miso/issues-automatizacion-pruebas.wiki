@@ -198,7 +198,7 @@ Feature: Edit and view members
 * Escenario
 
 
-###Tags
+### Tags
 * Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (Funcionalidades: login, crear post, crear tag, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Create multiple Post with the same Tag
