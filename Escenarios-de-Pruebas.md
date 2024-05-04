@@ -1,6 +1,6 @@
 Descubre los 20 escenarios de pruebas que hemos desarrollado para garantizar la calidad y el rendimiento de nuestro sistema. 
 
-Post
+### Post
 * Crear una publicación y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
 ```gherkin
 Feature: Create and update Posts
@@ -92,15 +92,31 @@ Feature: Create and update Posts
     Then I should see a "Page not found" error and an error code 404
 ```
 
-Members
-* Escenario
+### Members
+* Crear un nuevo miembro y verificar que se visualice correctamente su información en la lista de miembros.
+```gherkin
+Feature: Create and view Members
+
+  @user1 @web
+  Scenario: Create a member and display it on the members list
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I navigate to the members list
+    When I create a new member with name "$name1" and email "$email"
+    And I wait for 2 seconds
+    And I navigate to the members list
+    And I should see the member with name "$$name_1" and email "$$email"
+    And I navigate to the created member
+    And I wait for 2 seconds
+    Then I should see the detailed information of the created member.
+```
 * Escenario
 * Escenario
 * Escenario
 * Escenario
 
 
-Tags
+###Tags
 * Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (Funcionalidades: login, crear post, crear tag, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Create multiple Post with the same Tag
