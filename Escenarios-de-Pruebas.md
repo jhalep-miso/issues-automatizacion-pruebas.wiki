@@ -101,7 +101,7 @@ Members
 
 
 Tags
-* Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados 
+* Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (Funcionalidades: login, crear post, crear tag, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Create multiple Post with the same Tag
 
@@ -123,7 +123,7 @@ Feature: Create multiple Post with the same Tag
     And I wait for 2 seconds
     Then I should see a the 4 Posts that I created initially with their respective titles
 ```
-* Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag
+* Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag (Funcionalidades: login, crear post, crear tag, listar tags, filtrar post por tags)
 
 ```gherkin
 Feature: Create a tag and associate it with multiple posts 
@@ -148,6 +148,7 @@ Feature: Create a tag and associate it with multiple posts
     Then I should see a the 4 Posts that I created initially with their respective titles
 ```
 * Escenario
+
 * Escenario
 * Escenario
 
