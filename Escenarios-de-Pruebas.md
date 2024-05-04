@@ -1,11 +1,96 @@
 Descubre los 20 escenarios de pruebas que hemos desarrollado para garantizar la calidad y el rendimiento de nuestro sistema. 
 
 Post
-* Escenario
-* Escenario
-* Escenario
-* Escenario
-* Escenario
+* Crear una publicación y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and update the access to Members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I wait for 2 seconds
+    And I update the created post access to "Members only"
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$name_1" and a banner with text "This post is for subscribers only"
+```
+
+* Crear una publicación y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores pagos.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and update the access to Paid-members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I wait for 2 seconds
+    And I update the created post access to "Paid-members only"
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$name_1" and a banner with text "This post is for paying subscribers only"
+```
+* Crear una publicación, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and change the url to then verify it is being changed and the old url is no longer valid
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I update the post url to the slug of "$name_3"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    Then I should see the post title "$$name_1" and content "$$name_2"
+    And I wait for 2 seconds
+    And I navigate to the old post url
+    And I should see a "Page not found" error and an error code 404
+```
+* Crear una publicación y actualizarla con inyección de código para verificar los cambios.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and update it with code injection and verify the changes
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I update the created post code injection with a "h1" element with id "$name_3" and text "$name_4"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$name_1" and content "$$name_2"
+    And I should see the post with a "h1" element with id "$$name_3" and text "$$name_4"
+```
+* Crear una publicación y luego despublicarla, lo que debería impedir verla.
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and unpublish it should not allow to see it
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I should see the post title "$$name_1" and content "$$name_2"
+    When I unpublish the created post
+    And I wait for 2 seconds
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see a "Page not found" error and an error code 404
+```
 
 Members
 * Escenario
