@@ -1,6 +1,6 @@
 Descubre los 20 escenarios de pruebas que hemos desarrollado para garantizar la calidad y el rendimiento de nuestro sistema. 
 
-### Post
+## Post
 **1)** Crear una publicación y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
 ```gherkin
 Feature: Create and update Posts
@@ -113,7 +113,7 @@ Feature: Create and update Posts
     And I should not see the post in the list of posts
 ```
 
-### Members
+## Members
 **7)** Crear un nuevo miembro y verificar que se visualice correctamente su información en la lista de miembros.
 ```gherkin
 Feature: Create and view members
@@ -171,7 +171,7 @@ Feature: Delete member
     Then I should see a message error which say Could not sign in. Login link expired
 ```
 
-### Tags
+## Tags
 **10)** Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados (**Funcionalidades**: login, crear post, crear tag, listar tags, filtrar post por tags)
 ```gherkin
 Feature: Create multiple Post with the same Tag
@@ -282,7 +282,7 @@ Feature: Edit the tags of a post
     Then I should see a that the post has a tag with name "$$nane_4"
 ```
 
-### Page
+## Page
 
 **15)** Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores
 ```gherkin
