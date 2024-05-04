@@ -101,12 +101,12 @@ Members
 
 
 Tags
-* Crear 3 post
+* Crear 4 posts con un mismo tag, y validar que al filtrar por tag aparezcan los mismos 4 posts creados 
 ```gherkin
 Feature: Create multiple Post with the same Tag
 
   @user1 @web
-  Scenario: Create a post and unpublish it should not allow to see it
+  Scenario: Create 4 posts with the same tag and validate that the same 4 posts are listed when filtering by tag
     Given I Login with "<EMAIL>" and "<PASSWORD>"
     And I wait for 2 seconds
     And I create a new post with title "$name_1", content "$name_2" and label "$name_3"
@@ -123,7 +123,30 @@ Feature: Create multiple Post with the same Tag
     And I wait for 2 seconds
     Then I should see a the 4 Posts that I created initially with their respective titlwes
 ```
-* Escenario
+* Crear un tag y luego asociarla con 4 posts distintos. Validar que estos posts aparezcan al filtrar por el tag
+
+```gherkin
+Feature: Create a tag and associate it with multiple posts 
+
+  @user1 @web
+  Scenario: Create a tag, and then associate 4 posts with the same tag. Validate that the same 4 posts are listed when filtering by tag
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new tag with label "$name_3"
+    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1", content "$name_2" and label "$$name_3"
+    And I wait for 2 seconds
+    And I navigate to the tag list
+    And I should see a tag with name "$$name_3" mentioning that it has "4 Posts" associated with said tag
+    When I click on the "4 Posts" link
+    And I wait for 2 seconds
+    Then I should see a the 4 Posts that I created initially with their respective titlwes
+```
 * Escenario
 * Escenario
 * Escenario
