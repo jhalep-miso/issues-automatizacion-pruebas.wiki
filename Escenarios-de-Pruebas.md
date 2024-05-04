@@ -216,7 +216,25 @@ Feature: Edit and view members
     And I return and refresh the memebers list in the administration panel
     Then I should see the member without name "$$name_2" and email "$$email"
 ```
-* Escenario
+* Eliminar un miembro y verificar que se restringe su ingreso posteriormente.
+```gherkin
+Feature: Delete member
+  @user1 @web
+  Scenario: Delete a member and verify that their access is restricted afterwards
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I navigate to the members list
+    And I create a new member with name "$name_1" and email "$email"
+    And I wait for 2 seconds
+    And I get the Impersonate link
+    And I copy link
+    And I wait for 2 seconds
+    When I select delete member option
+    And I confirm delete memeber
+    And I wait for 2 seconds
+    And I navigate to the Impersonate link in another tab
+    Then I should see a message error which say Could not sign in. Login link expired
+```
 * Escenario
 
 
