@@ -351,12 +351,12 @@ Feature: Edit the tags of a post
 
 ## Page
 
-* Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores
+* Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores
 ```gherkin
 Feature: Create and update Page
 
   @user1 @web
-  Scenario: Create a post and update the access to Members Only and verify the banner message
+  Scenario: Create a page and update the access to Members Only and verify the banner message
     Given I Login with "<EMAIL>" and "<PASSWORD>"
     And I wait for 2 seconds
     And I create a new page with title "$name_1" and content "$name_2"
@@ -366,28 +366,28 @@ Feature: Create and update Page
     And I update the created page access to "Members only"
     And I navigate to the created page
     And I wait for 2 seconds
-    Then I should see the post title "$$name_1" and a banner with text "This page is for subscribers only"
+    Then I should see the page title "$$name_1" and a banner with text "This page is for subscribers only"
 ```
 
-* Crear una página y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la publicación es exclusiva para suscriptores pagos.
+* Crear una página y cambiar su acceso a "Paid-members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores pagos.
 ```gherkin
 Feature: Create and update Page
 
   @user1 @web
-  Scenario: Create a post and update the access to Paid-members Only and verify the banner message
+  Scenario: Create a page and update the access to Paid-members Only and verify the banner message
     Given I Login with "<EMAIL>" and "<PASSWORD>"
     And I wait for 2 seconds
     And I create a new page with title "$name_1" and content "$name_2"
     And I wait for 2 seconds
-    And I navigate to the created post
+    And I navigate to the created page
     When I wait for 2 seconds
     And I update the created page access to "Paid-members only"
     And I navigate to the created page
     And I wait for 2 seconds
-    Then I should see the post title "$$name_1" and a banner with text "This page is for paying subscribers only"
+    Then I should see the page title "$$name_1" and a banner with text "This page is for paying subscribers only"
 ```
 
-* Crear una page, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
+* Crear una página, cambiar su URL y verificar que la nueva URL funciona mientras que la antigua muestra un error 404.
 ```gherkin
 Feature: Create and update Page
 
@@ -403,7 +403,7 @@ Feature: Create and update Page
     And I navigate to the created page
     Then I should see the page title "$$name_1" and content "$$name_2"
     And I wait for 2 seconds
-    And I navigate to the old post url
+    And I navigate to the old page url
     And I should see a "Page not found" error and an error code 404
 ```
 * Crear una página y actualizarla con inyección de código para verificar los cambios.
@@ -411,13 +411,13 @@ Feature: Create and update Page
 Feature: Create and update Page
 
   @user1 @web
-  Scenario: Create a post and update it with code injection and verify the changes
+  Scenario: Create a page and update it with code injection and verify the changes
     Given I Login with "<EMAIL>" and "<PASSWORD>"
     And I wait for 2 seconds
     And I create a new page with title "$name_1" and content "$name_2"
     And I wait for 2 seconds
-    And I navigate to the created post
-    When I update the created post code injection with a "h1" element with id "$name_3" and text "$name_4"
+    And I navigate to the created page
+    When I update the created page code injection with a "h1" element with id "$name_3" and text "$name_4"
     And I wait for 2 seconds
     And I navigate to the created page
     And I wait for 2 seconds
@@ -485,7 +485,7 @@ Feature: Create and update Page
 
 * Crear una página y luego actualizar el título y el contenido, para luego restaurar a la última versión publicada.
 ```gherkin
-Feature: Create and update Posts
+Feature: Create and update Pages
 
   @user1 @web
   Scenario: Create a page and update the title and content and then restore to the last published version
@@ -494,8 +494,8 @@ Feature: Create and update Posts
     And I create a new page with title "$name_1" and content "$name_2"
     And I wait for 2 seconds
     And I navigate to the created page
-    And I should see the post title "$$name_1" and content "$$name_2"
-    And I update the created post with title "$name_3" and content "$name_4"
+    And I should see the page title "$$name_1" and content "$$name_2"
+    And I update the created page with title "$name_3" and content "$name_4"
     And I wait for 2 seconds
     And I navigate to the created page
     And I wait for 2 seconds
