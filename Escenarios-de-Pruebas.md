@@ -349,7 +349,7 @@ Feature: Edit the tags of a post
     Then I should see a that the post has a tag with name "$$nane_4"
 ```
 
-## Page
+### Page
 
 * Crear una página y cambiar su acceso a "Members only", luego verificar que se muestra un banner indicando que la página es exclusiva para suscriptores
 ```gherkin
