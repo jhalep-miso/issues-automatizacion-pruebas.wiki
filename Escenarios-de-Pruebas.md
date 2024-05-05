@@ -126,8 +126,7 @@ Feature: Create and view members
     When I create a new member with name "$name1" and email "$email"
     And I wait for 2 seconds
     And I navigate to the members list
-    Then I should see the member with name "$$name_1" and email "$$email"
-    When I navigate to the created member
+    And I navigate to the created member
     And I wait for 2 seconds
     Then I should see the detailed information of the created member.
 ```
