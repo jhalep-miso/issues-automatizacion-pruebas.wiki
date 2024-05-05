@@ -149,7 +149,7 @@ Feature: Edit and view members
     And I edit member with name "$name_2" from Impersonate link
     And I wait for 2 seconds
     And I return and refresh the memebers list in the administration panel
-    Then I should see the member without name "$$name_2" and email "$$email"
+    Then I should see the member with name "$$name_2" and email "$$email"
 ```
 **9)** Eliminar un miembro y verificar que se restringe su ingreso posteriormente.
 ```gherkin
