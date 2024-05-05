@@ -19,12 +19,10 @@ Contras:
 ## Playwright
 Pros:
 1. Ofrece soporte para varios navegadores web populares, incluyendo Chrome, Firefox, y Safari, permitiendo probar sus aplicaciones en diferentes entornos.
-2. Proporciona una API intuitiva y fácil de usar que nos permite escribir pruebas con menos código.
-3. Capacidad de grabar acciones de usuario y reproducirlas posteriormente facilita la creación y depuración de pruebas automatizadas, permitiendonos detectar y corregir problemas de manera más rápida.
-4. Ofrece la capacidad de interceptar y simular solicitudes de red.
-5. Compatible con pruebas en dispositivos móviles.
+2. Tiene la capacidad de grabar acciones de usuario y reproducirlas posteriormente de manera gráfica siguiendo el paso a paso. Facilita la creación y depuración de pruebas automatizadas, permitiéndonos detectar y corregir problemas de manera más rápida.
+3. Ofrece la capacidad de interceptar y simular solicitudes de red.
+4. Busca prevenir test flaky haciendo uso de los locator que presenta el API. Apunta a que sea más desacoplado de la estructura del HTML y permite una localización semántica de como el usuario ve la página.
 
 Contras:
 1. Tiene una curva de aprendizaje inicial pronunciada debido a su amplia funcionalidad y complejidad.
 2. Las pruebas automatizadas creadas con Playwright requieren una cantidad significativa de recursos de hardware, especialmente al ejecutar pruebas en paralelo o en entornos de CI/CD.
-3. Requiere de nuestra atención constante para mantener las pruebas actualizadas y funcionando.
