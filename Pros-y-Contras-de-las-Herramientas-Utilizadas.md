@@ -26,3 +26,5 @@ Pros:
 Contras:
 1. Tiene una curva de aprendizaje inicial pronunciada debido a su amplia funcionalidad y complejidad.
 2. Las pruebas automatizadas creadas con Playwright requieren una cantidad significativa de recursos de hardware, especialmente al ejecutar pruebas en paralelo o en entornos de CI/CD.
+
+## Resemble.js
