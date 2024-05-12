@@ -35,3 +35,13 @@ Pros:
 Contras:
 1. Si se quiere hacer VRT con Resemble.js, es necesario hacer el reporte por cuenta propia, ya sea por medio de un programa/script personalizado, u otro programa/librería para hacer reportes, lo cual requiere un esfuerzo adicional
 2. Como se menciona en [la documentación de Resemble.js](https://github.com/rsmbl/Resemble.js), la librería no está siendo activamente mantenida. El último commit a la fecha, fue hace un año (2023)
+
+## BackstopJS
+Pros:
+1. La herramienta genera reportes detallados que muestran las diferencias visuales entre las versiones anteriores y actuales de la aplicación, con opciones que facilitan la identificación y corrección de problemas.
+2. Permite la opción de únicamente comparar imágenes, se puede usar cualquier API de automatización para hacer VRT. El único requerimiento es que se generen las imágenes en los pasos de las pruebas que se quieran comparar para hacer el VRT.
+3. Ofrece una amplia lista de opciones de configuración, lo que permite adaptar las pruebas a las necesidades específicas del proyecto.
+
+Contras:
+1. La curva de aprendizaje es un poco alta, puede requerir un tiempo de aprendizaje significativo, especialmente para quienes no están familiarizados con las pruebas de regresión visual.
+2. Existe el riesgo de falsos positivos, donde _Backstop_ identifica incorrectamente un cambio visual como un problema cuando en realidad no lo es, lo que puede llevar a pérdidas de tiempo y la necesidad de una persona encargada de validar los resultados que arroja.
