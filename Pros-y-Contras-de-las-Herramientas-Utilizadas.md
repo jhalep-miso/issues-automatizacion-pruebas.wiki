@@ -33,5 +33,5 @@ Pros:
 2. Está totalmente desacoplada de cualquier API de automatización para pruebas. Como su única funcionalidad es la de comparar imágenes, se puede usar cualquier API de automatización para hacer VRT. El único requerimiento es que se generen las imágenes en los pasos de las pruebas que se quieran comparar para hacer el VRT
 
 Contras:
-1. Si se quiere hacer VRT con Resemble.js, es necesario hacer el reporte por cuenta propia, ya sea por medio de un programa/script personalizado, u otro programa/librería para hacer reportes, lo cual requiere un esfuerzo extra
+1. Si se quiere hacer VRT con Resemble.js, es necesario hacer el reporte por cuenta propia, ya sea por medio de un programa/script personalizado, u otro programa/librería para hacer reportes, lo cual requiere un esfuerzo adicional
 2. Como se menciona en [la documentación de Resemble.js](https://github.com/rsmbl/Resemble.js), la librería no está siendo activamente mantenida. El último commit a la fecha, fue hace un año (2023)
