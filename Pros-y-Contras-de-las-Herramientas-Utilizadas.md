@@ -28,3 +28,10 @@ Contras:
 2. Las pruebas automatizadas creadas con Playwright requieren una cantidad significativa de recursos de hardware, especialmente al ejecutar pruebas en paralelo o en entornos de CI/CD.
 
 ## Resemble.js
+Pros:
+1. Tiene una API intuitiva y sencilla de utilizar. En su forma más básica, solo se requiere pasar los paths a las 2 imágenes que se quieren comparar
+2. Está totalmente desacoplada de cualquier API de automatización para pruebas. Como su única funcionalidad es la de comparar imágenes, se puede usar cualquier API de automatización para hacer VRT. El único requerimiento es que se generen las imágenes en los pasos de las pruebas que se quieran comparar para hacer el VRT
+
+Contras:
+1. Si se quiere hacer VRT con Resemble.js, es necesario hacer el reporte por cuenta propia, ya sea por medio de un programa/script personalizado, u otro programa/librería para hacer reportes, lo cual requiere un esfuerzo extra
+2. Como se menciona en [la documentación de Resemble.js](https://github.com/rsmbl/Resemble.js), la librería no está siendo activamente mantenida. El último commit a la fecha, fue hace un año (2023)
