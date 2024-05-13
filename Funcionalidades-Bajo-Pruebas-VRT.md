@@ -14,3 +14,8 @@ Los _tags_ o etiquetas son una herramienta poderosa para organizar y categorizar
 * Editar tag.
 * Eliminar tag.
 * Consultar tags.
+
+## Pages
+La sección de "Pages" permite la creación de contenido estático adicional que complementa los _posts_ regulares. Estas páginas pueden utilizarse para presentar información que no encaja en el formato de un _post_ tradicional, proporcionando una plataforma flexible para comunicar mensajes importantes o destacar aspectos específicos del sitio. Las funcionalidades que se pusieron a prueba en esta sección fueron:
+* Crear page.
+* Editar page.
