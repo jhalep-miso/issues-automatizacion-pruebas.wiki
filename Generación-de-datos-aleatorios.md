@@ -1,7 +1,7 @@
 # Aplicación de estategias de generación de datos en los escenarios de pruebas
 
 Inicialmente contamos con 40 escenarios de pruebas, 20 en Kraken y 20 en playwright. Para llegar a los 120 escenarios decidimos aplicar las estrategias de generación de datos a priori, pseudo aleatorio y aleatorio para cada uno de los 40 escenarios. 
-Con el fin de poder reutilizar los generadores de datos bien sea por Kraken o Playwright creamos un nuevo directorio en el repositorio llamado `data-generators` que contiene una librería local que empaqueta las clases de generación de datos asociada a cada estrategia. Cada estrategia implementa la interfaz `DataGenerator`: 
+Con el fin de poder reutilizar los generadores de datos bien sea por Kraken o Playwright creamos un nuevo directorio en el repositorio llamado [`data-generators`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/tree/main/data-generators) que contiene una librería local que empaqueta las clases de generación de datos asociada a cada estrategia. Cada estrategia implementa la interfaz `DataGenerator`: 
 
 ```typescript
 export interface DataGenerator {
@@ -18,7 +18,7 @@ export interface DataGenerator {
 
 De esta forma al instanciar la clase correspondiente a cada estrategia se pueden solicitar mediante estos métodos los datos necesarios para la ejecución de los escenarios de prueba.
 
-`AprioriGenerator`: Esta clase cuando es inicializada realiza la lectura del archivo CSV que se encuentra en la ruta `doc/apriori.csv`. Al cargar el archivo se procesan las filas para ser almacenadas en un arreglo de datos, el cual es accedido de forma aleatoria cuando se llama alguno de los métodos definidos por la interfaz. Este archivo contiene una lista de datos aleatorios predefinidos con las columnas correspondientes para generar los siguientes tipos de datos:
+[`AprioriGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/data-generators/src/apriori-generator.ts): Esta clase cuando es inicializada realiza la lectura del archivo CSV que se encuentra en la ruta `doc/apriori.csv`. Al cargar el archivo se procesan las filas para ser almacenadas en un arreglo de datos, el cual es accedido de forma aleatoria cuando se llama alguno de los métodos definidos por la interfaz. Este archivo contiene una lista de datos aleatorios predefinidos con las columnas correspondientes para generar los siguientes tipos de datos:
 	- firstName
 	- sentence
 	- number
@@ -27,9 +27,9 @@ De esta forma al instanciar la clase correspondiente a cada estrategia se pueden
 	- url
 	- paragraph
 
-`PseudoGenerator`: Esta clase al ser inicializada realiza un llamado al API de mockaroo para consumir el json que se encuentra en la url https://my.api.mockaroo.com/mock.json?key=d8be7f40. El resultado de esta llamada al API es almacenado en un array que es accedido cada vez que se llaman los métodos para generación de datos. Cada vez que se realiza un llamado se genera un conjunto de datos aleatorios distintos, los cuales son definidos mediante el schema que se muestra a continuación:
+[`PseudoGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/data-generators/src/pseudo-generator.ts): Esta clase al ser inicializada realiza un llamado al API de mockaroo para consumir el json que se encuentra en la url https://my.api.mockaroo.com/mock.json?key=d8be7f40. El resultado de esta llamada al API es almacenado en un array que es accedido cada vez que se llaman los métodos para generación de datos. Cada vez que se realiza un llamado se genera un conjunto de datos aleatorios distintos, los cuales son definidos mediante el schema que se muestra a continuación:
 
-`RandomGenerator`: Esta clase utiliza internamente la librería `@faker-js/faker`, de forma que para cada método de generación de datos se invoca una función de esta librería correspondiente al tipo de dato requerido.
+[`RandomGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/data-generators/src/random-generator.ts): Esta clase utiliza internamente la librería `@faker-js/faker`, de forma que para cada método de generación de datos se invoca una función de esta librería correspondiente al tipo de dato requerido.
 # Integración de los generadores de datos en Kraken
 Npm permite la utilización de [local paths](https://docs.npmjs.com/cli/v10/configuring-npm/package-json#local-paths) para acceder a un directorio local que contiene una librería. De esta forma podemos acceder a las clases de la librería de generación de datos.
 
