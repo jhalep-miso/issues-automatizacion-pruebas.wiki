@@ -157,6 +157,27 @@ Feature: Create and update Posts
     Then I should see the post title "$$sentence_1" and a banner with text "This post is for subscribers only"
 ```
 
+De esta manera quedan definidos 60 escenarios en Kraken aplicando las estrategias de generación de datos de la siguiente manera:
+- 01 al 20: Generación aleatoria
+- 21 al 40: Generación de datos a priori
+- 41 al 60: Generación de datos pseudo aleatoria
+En la carpeta features se encuentran los escenarios incluyendo la estrategia en el nombre del archivo
+
+```
+.
+└── ghost-e2e-kraken
+    └── features
+        ├── 01-create-post-for-members-only-random.feature
+        ├── ...
+        ├── 20-create-page-and-delete-it-random.feature
+        ├── 21-create-post-for-members-only-a-priori.feature
+        ├── ...
+        ├── 40-create-page-and-delete-it-a-priori.feature
+        ├── 41-create-post-for-members-only-pseudo.feature
+        ├── ...
+        ├── 60-create-page-and-delete-it-pseudo.feature
+```
+
 # Integración de los generadores de datos en Playwright
 
 Al igual que en caso de Kraken, se utlizaron los local paths para añadir el proyecto de [data-generators](https://github.com/jhalep-miso/issues-automatizacion-pruebas/tree/main/data-generators) a las dependencias de [ghost-e2e-playwright](https://github.com/jhalep-miso/issues-automatizacion-pruebas/tree/main/ghost-e2e-playwright). Para integrar las generación de datos con los tests de playwright, se hizo uso de la [parametrización y extensión](https://playwright.dev/docs/test-parameterize) de los tests, de tal forma que cada test tuviera acceso a todas las estrategias de generación de datos, y que se pudiera generar un grupo de tests dinámicamente por cada estratégia.
