@@ -1,0 +1,160 @@
+# Aplicación de estategias de generación de datos en los escenarios de pruebas
+
+Inicialmente contamos con 40 escenarios de pruebas, 20 en Kraken y 20 en playwright. Para llegar a los 120 escenarios decidimos aplicar las estrategias de generación de datos a priori, pseudo aleatorio y aleatorio para cada uno de los 40 escenarios. 
+Con el fin de poder reutilizar los generadores de datos bien sea por Kraken o Playwright creamos un nuevo directorio en el repositorio llamado `data-generators` que contiene una librería local que empaqueta las clases de generación de datos asociada a cada estrategia. Cada estrategia implementa la interfaz `DataGenerator`: 
+
+```typescript
+export interface DataGenerator {
+  generateName(): string;
+  generateSentence(): string;
+  generateParagraph(): string;
+  generateNumber(): string;
+  generateEmail(): string;
+  generateString(): string;
+  generateDate(): string;
+  generateUrl(): string;
+}
+```
+
+De esta forma al instanciar la clase correspondiente a cada estrategia se pueden solicitar mediante estos métodos los datos necesarios para la ejecución de los escenarios de prueba.
+
+`AprioriGenerator`: Esta clase cuando es inicializada realiza la lectura del archivo CSV que se encuentra en la ruta `doc/apriori.csv`. Al cargar el archivo se procesan las filas para ser almacenadas en un arreglo de datos, el cual es accedido de forma aleatoria cuando se llama alguno de los métodos definidos por la interfaz. Este archivo contiene una lista de datos aleatorios predefinidos con las columnas correspondientes para generar los siguientes tipos de datos:
+	- firstName
+	- sentence
+	- number
+	- email
+	- datetime
+	- url
+	- paragraph
+
+`PseudoGenerator`: Esta clase al ser inicializada realiza un llamado al API de mockaroo para consumir el json que se encuentra en la url https://my.api.mockaroo.com/mock.json?key=d8be7f40. El resultado de esta llamada al API es almacenado en un array que es accedido cada vez que se llaman los métodos para generación de datos. Cada vez que se realiza un llamado se genera un conjunto de datos aleatorios distintos, los cuales son definidos mediante el schema que se muestra a continuación:
+
+`RandomGenerator`: Esta clase utiliza internamente la librería `@faker-js/faker`, de forma que para cada método de generación de datos se invoca una función de esta librería correspondiente al tipo de dato requerido.
+# Integración de los generadores de datos en Kraken
+Npm permite la utilización de [local paths](https://docs.npmjs.com/cli/v10/configuring-npm/package-json#local-paths) para acceder a un directorio local que contiene una librería. De esta forma podemos acceder a las clases de la librería de generación de datos.
+
+```json
+{
+  "name": "kraken-ghost-tests",
+  "version": "1.0.0",
+  ...
+  "dependencies": {
+    ...
+    "data-generators": "file:../data-generators",
+    ...
+  },
+  ...
+}
+```
+
+Basándonos en la implementación de la clase interna de Kraken para la generación de datos [KrakenFaker](https://github.com/TheSoftwareDesignLab/Kraken/blob/master/src/utils/KrakenFaker.ts) decidimos construir las siguientes clases que heredan de las clases generadoras mencionadas anteriormente
+- `KrakenAPrioriGenerator` hereda de `AprioriGenerator`
+- `KrakenPseudoGenerator` hereda de `PseudoGenerator`
+- `KrakenRandomGenerator` hereda de `RandomGenerator`
+
+Estas son clases singleton que se instancian durante la ejecución de cada escenario y que contienen la lógica necesaria para la generación de datos aleatorios a partir de tokens recibidos del Gherkin y la reutilización de valores previamente generados. La instanciación se realiza mediante un método sencillo llamado `getGenerator` que recibe el tipo de generación de datos que se definió en el escenario.
+
+Mediante el método `defineParameterType` proporcionado por cucumber, es posible definir un nuevo parámetro proveniente de los escenarios Gherkin y a partir de la información del escenario definir la transformación y estrategia de generación de datos a utilizar. Así entonces se define la nueva propiedad llamado `generated-string` y que será utilizada en los step definitions para referenciar los tokens a transformar:
+
+```typescript
+Given(
+  "I create a new post with title {generated-string} and content {generated-string}",
+  async function (this: KrakenWorld, title: string, content: string) {
+    await this.postPage.navigateToCreatePost();
+    await this.postPage.setPostTitle(title);
+    await this.postPage.setPostContent(content);
+    await this.postPage.publishPost();
+    await this.postPage.setEditPostUrl();
+    await this.postPage.setPublishedPostUrl();
+  }
+);
+```
+
+## Escenarios y definición de estrategia a utlizar
+Finalmente, solo hace falta establecer el tipo de estrategia de generación de datos para cada escenario. Para esto hacemos uso de los tags que se pueden agregar en cada archivo `*.feature`. Mediante un hook podemos acceder a los tags definidos en el gherkin y así identificar la estrategia a utilizar
+
+```typescript
+let currentTags: string[] = [];
+
+Before(function (scenario) {
+    currentTags = scenario?.pickle?.tags?.map((tag) => tag.name!) || [];
+});
+```
+
+De esta forma un escenario inicial puede ajustarse con mínimos cambios para generar 3 escenarios con una estrategia de datos distinta:
+### Escenario inicial
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web
+  Scenario: Create a post and update the access to Members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$name_1" and content "$name_2"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I wait for 2 seconds
+    And I update the created post access to "Members only"
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$name_1" and a banner with text "This post is for subscribers only"
+```
+
+### Escenario con estrategia de datos aleatorios:
+Se utiliza el tag `@random` para indicar la estrategia a utilizar:
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web @random
+  Scenario: Create a post and update the access to Members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$sentence_1" and content "$paragraph_1"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I wait for 2 seconds
+    And I update the created post access to "Members only"
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$sentence_1" and a banner with text "This post is for subscribers only"
+```
+
+### Escenario con estrategia de datos a priori
+Se utiliza el tag `@a-priori` para indicar la estrategia a utilizar:
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web @a-priori
+  Scenario: Create a post and update the access to Members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$sentence_1" and content "$paragraph_1"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I wait for 2 seconds
+    And I update the created post access to "Members only"
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$sentence_1" and a banner with text "This post is for subscribers only"
+```
+
+### Escenario con estrategia de datos pseudo aleatorios:
+Se utiliza el tag `@pseudo` para indicar la estrategia a utilizar:
+```gherkin
+Feature: Create and update Posts
+
+  @user1 @web @pseudo
+  Scenario: Create a post and update the access to Members Only and verify the banner message
+    Given I Login with "<EMAIL>" and "<PASSWORD>"
+    And I wait for 2 seconds
+    And I create a new post with title "$sentence_1" and content "$paragraph_1"
+    And I wait for 2 seconds
+    And I navigate to the created post
+    When I wait for 2 seconds
+    And I update the created post access to "Members only"
+    And I navigate to the created post
+    And I wait for 2 seconds
+    Then I should see the post title "$$sentence_1" and a banner with text "This post is for subscribers only"
+```
+
+# Integración de los generadores de datos en Playwright
