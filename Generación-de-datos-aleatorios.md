@@ -293,5 +293,7 @@ for (const mode of genModes) {
 
 <img width="582" alt="image" src="https://github.com/jhalep-miso/issues-automatizacion-pruebas/assets/42351248/795d6ceb-5bbb-42c8-9dfc-0cceae0ccb85">
 
+El proceso se repite en cada archivo de pruebas (`members.spec.ts`, `pages.spec.ts`, `posts.spec.ts` y `tags.spec.ts`), generando así un total de 60 pruebas en playwright
 
+<img width="617" alt="image" src="https://github.com/jhalep-miso/issues-automatizacion-pruebas/assets/42351248/9023e130-7a76-4b0e-96de-0ea2234aea9d">
 
