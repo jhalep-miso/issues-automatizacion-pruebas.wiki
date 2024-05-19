@@ -185,6 +185,8 @@ test("test Description", async ({ page, dataProvider }) => {
 ```
 De esta forma, el `dataProvider` está disponible para cualquier prueba definida con nuestro nuevo `test`. Durante la ejecución de la prueba, primero se ejecutará el código especificado en `dataProvider: async ({ page }, use) => { ... }`, y luego se ejecutará el cuerpo de la prueba como tal.
 
+## Inicialización lazy de las estrategias de generación de pruebas
+
 Como la inicialización de las estrategias requieren de la lectura de archivos y llamados a APIs, se decidió abstraer la inicialización de estos recursos de tal forma que estas lecturas y llamados no se hagan por cada ejecución individual de las pruebas. Para ello, se definió la clase `TestDataRef`, la cual representa una variable `lazy` que contiene un `DataGenerationProvider`:
 
 ```ts
