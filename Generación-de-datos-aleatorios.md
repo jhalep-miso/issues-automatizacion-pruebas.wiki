@@ -158,3 +158,117 @@ Feature: Create and update Posts
 ```
 
 # Integración de los generadores de datos en Playwright
+
+Al igual que en caso de Kraken, se utlizaron los local paths para añadir el proyecto de [data-generators](https://github.com/jhalep-miso/issues-automatizacion-pruebas/tree/main/data-generators) a las dependencias de [ghost-e2e-playwright](https://github.com/jhalep-miso/issues-automatizacion-pruebas/tree/main/ghost-e2e-playwright). Para integrar las generación de datos con los tests de playwright, se hizo uso de la [parametrización y extensión](https://playwright.dev/docs/test-parameterize) de los tests, de tal forma que cada test tuviera acceso a todas las estrategias de generación de datos, y que se pudiera generar un grupo de tests dinámicamente por cada estratégia.
+
+## Extensión del contexto de los tests con las estrategias de generación de datos
+
+El método `test.extend` permite crear otro objeto para definir pruebas, el cuál extiende su "contexto" con otros tipos (y respectivos objetos) que se den como parámetros. En nuestro caso, queremos extender cada test con `DataGenerationProvider` el cual nos permitirá acceder a cualquier estrategia de generación de datos. Esto se hace de la siguiente manera:
+
+```ts
+import { test as base } from "@playwright/test"
+
+export const test = base.extend<{ dataProvider: DataGenerationProvider }>({
+  dataProvider: async ({ page }, use) => {
+    const provider = await TestData.getProvider()
+    await use(provider)
+  }
+})
+```
+
+Como se puede observar, el objeto de prueba se extiende con el tipo `{ dataProvider: DataGenerationProvider }`, y se indica de qué forma se crea y se utiliza dicho `dataProvider`. El argumento `use` es una [Continuación](https://en.wikibooks.org/wiki/Haskell/Continuation_passing_style) con tipo `DataGenerationProvider => Promise<void>` el cuál es utilizado para determinar el flujo del programa de la prueba. En este caso, simplemente estamos diciendo que debemos obtener el `provider` mediante `TestData.getProvider()`, y luego debemos ejecutar el test utilizando dicho provider (`await use(provider)`). Con este nuevo objeto `test`, se pueden definir las pruebas de la siguiente manera:
+
+```ts
+test("test Description", async ({ page, dataProvider }) => {
+...
+})
+```
+De esta forma, el `dataProvider` está disponible para cualquier prueba definida con nuestro nuevo `test`. Durante la ejecución de la prueba, primero se ejecutará el código especificado en `dataProvider: async ({ page }, use) => { ... }`, y luego se ejecutará el cuerpo de la prueba como tal.
+
+Como la inicialización de las estrategias requieren de la lectura de archivos y llamados a APIs, se decidió abstraer la inicialización de estos recursos de tal forma que estas lecturas y llamados no se hagan por cada ejecución individual de las pruebas. Para ello, se definió la clase `TestDataRef`, la cual representa una variable `lazy` que contiene un `DataGenerationProvider`:
+
+```ts
+class TestDataRef {
+  private provider: DataGenerationProvider
+
+  constructor() { }
+
+  getProvider(): Promise<DataGenerationProvider> {
+    return !this.provider ? DataGenerationProvider.initialize() : Promise.resolve(this.provider)
+  }
+}
+
+export const TestData = new TestDataRef()
+```
+
+La idea es que esta variable `memoize` un `provider`. La primera vez que se llame a `getProvider()`, se inicializarán los recursos que necesita el `DataGenerationProvider`, y se guardará el objeto en el atributo `provider`; los siguientes llamados a `getProvider` simplemente devolveran inmediatamente el provider que ya fue inicializado. El primer llamado a `getProvider()` lo hacemos en `global.setup.ts`, el cual se ejecuta antes de cualquier archivo de pruebas: 
+
+```ts
+setup(
+  "Delete all created entities in Ghost before running tests",
+  async ({ page }) => {
+    await TestData.getProvider()
+    const adminPage = await new AdminLoginPage(page, Config.user).signIn()
+    await cleanupGhost(adminPage)
+  }
+)
+```
+
+Finalmente, definimos la clase `DataGenerationProvider`, la cual se encarga de inicializar y exponer todas 3 las estratégias de generación de datos que tenemos disponibles:
+
+```ts
+export type DataGenerationMode = "apriori" | "pseudo" | "random"
+
+export class DataGenerationProvider {
+
+  private constructor(readonly select: Record<DataGenerationMode, DataGenerator>) { }
+
+  static async initialize(): Promise<DataGenerationProvider> {
+    const apriori = new AprioriGenerator()
+    const pseudo = new PseudoGenerator()
+    const random = new RandomGenerator()
+
+    await Promise.all([apriori.initialize(), pseudo.initialize()])
+
+    return new DataGenerationProvider({ apriori, pseudo, random })
+  }
+}
+```
+
+Dado un `dataProvider: DataGenerationProvider`, podemos generar un email utilizando generación Pseudo aleatoria de la siguiente forma:
+
+```ts
+dataProvider.select.pseudo.generateEmail()
+```
+
+## Parametrización de los tests para generar grupos de tests por cada estrategia de generación de datos
+
+Playwright permite generar tests parametrizados por alguna variable. En nuestro caso queremos generar un conjunto de pruebas por cada tipo de estrategia de generación de datos. Para ello, simplemente iteramos sobre todos los tipos de estrategias/modos de generación de datos, y creamos un conjunto de pruebas utilizando `test.describe` por cada modo. Por ejemplo, las pruebas para `Members` tienen la siguiente estructura:
+
+```ts
+const genModes: DataGenerationMode[] = ["apriori", "pseudo", "random"]
+
+...
+for (const mode of genModes) {
+
+  test.describe(`Ghost tests for Members with ${mode} data generation`, () => {
+
+    test("Create a member and display it on the members list", async ({ page, dataProvider }) => {
+      ...
+    })
+
+    test("Edit a member from the Impersonate link", async ({ page, dataProvider }) => {
+      ...
+    })
+
+    test("Delete a member and verify that their access is restricted afterwards", async ({ page, dataProvider }) => {
+      ...
+    })
+  })
+}
+```
+
+<img width="582" alt="image" src="https://github.com/jhalep-miso/issues-automatizacion-pruebas/assets/42351248/795d6ceb-5bbb-42c8-9dfc-0cceae0ccb85">
+
+
+
