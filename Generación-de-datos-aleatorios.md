@@ -48,11 +48,11 @@ Npm permite la utilización de [local paths](https://docs.npmjs.com/cli/v10/conf
 ```
 
 Basándonos en la implementación de la clase interna de Kraken para la generación de datos [KrakenFaker](https://github.com/TheSoftwareDesignLab/Kraken/blob/master/src/utils/KrakenFaker.ts) decidimos construir las siguientes clases que heredan de las clases generadoras mencionadas anteriormente
-- `KrakenAPrioriGenerator` hereda de `AprioriGenerator`
-- `KrakenPseudoGenerator` hereda de `PseudoGenerator`
-- `KrakenRandomGenerator` hereda de `RandomGenerator`
+- [`KrakenAPrioriGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/ghost-e2e-kraken/src/web/data-generators/KrakenAPrioriGenerator.ts) hereda de `AprioriGenerator`
+- [`KrakenPseudoGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/ghost-e2e-kraken/src/web/data-generators/KrakenPseudoGenerator.ts) hereda de `PseudoGenerator`
+- [`KrakenRandomGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/ghost-e2e-kraken/src/web/data-generators/KrakenRandomGenerator.ts) hereda de `RandomGenerator`
 
-Estas son clases singleton que se instancian durante la ejecución de cada escenario y que contienen la lógica necesaria para la generación de datos aleatorios a partir de tokens recibidos del Gherkin y la reutilización de valores previamente generados. La instanciación se realiza mediante un método sencillo llamado `getGenerator` que recibe el tipo de generación de datos que se definió en el escenario.
+Estas son clases singleton que se instancian durante la ejecución de cada escenario y que contienen la lógica necesaria para la generación de datos aleatorios a partir de tokens recibidos del Gherkin y la reutilización de valores previamente generados. La instanciación se realiza mediante un método sencillo llamado [`getGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/ghost-e2e-kraken/src/web/data-generators/generator.provider.ts) que recibe el tipo de generación de datos que se definió en el escenario.
 
 Mediante el método `defineParameterType` proporcionado por cucumber, es posible definir un nuevo parámetro proveniente de los escenarios Gherkin y a partir de la información del escenario definir la transformación y estrategia de generación de datos a utilizar. Así entonces se define la nueva propiedad llamado `generated-string` y que será utilizada en los step definitions para referenciar los tokens a transformar:
 
@@ -71,7 +71,7 @@ Given(
 ```
 
 ## Escenarios y definición de estrategia a utlizar
-Finalmente, solo hace falta establecer el tipo de estrategia de generación de datos para cada escenario. Para esto hacemos uso de los tags que se pueden agregar en cada archivo `*.feature`. Mediante un hook podemos acceder a los tags definidos en el gherkin y así identificar la estrategia a utilizar
+Finalmente, solo hace falta establecer el tipo de estrategia de generación de datos para cada escenario. Para esto hacemos uso de los tags que se pueden agregar en cada archivo `*.feature`. Mediante un hook podemos [acceder a los tags](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/ghost-e2e-kraken/src/web/support/parameter-types.ts) definidos en el gherkin y así identificar la estrategia a utilizar
 
 ```typescript
 let currentTags: string[] = [];
@@ -81,7 +81,7 @@ Before(function (scenario) {
 });
 ```
 
-De esta forma un escenario inicial puede ajustarse con mínimos cambios para generar 3 escenarios con una estrategia de datos distinta:
+De esta forma un escenario inicial puede ajustarse con mínimos cambios para generar 3 escenarios con una estrategia de generación de datos distinta:
 ### Escenario inicial
 ```gherkin
 Feature: Create and update Posts
