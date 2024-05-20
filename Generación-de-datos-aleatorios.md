@@ -29,6 +29,9 @@ De esta forma al instanciar la clase correspondiente a cada estrategia se pueden
 
 [`PseudoGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/data-generators/src/pseudo-generator.ts): Esta clase al ser inicializada realiza un llamado al API de mockaroo para consumir el json que se encuentra en la url https://my.api.mockaroo.com/mock.json?key=d8be7f40. El resultado de esta llamada al API es almacenado en un array que es accedido cada vez que se llaman los métodos para generación de datos. Cada vez que se realiza un llamado se genera un conjunto de datos aleatorios distintos, los cuales son definidos mediante el schema que se muestra a continuación:
 
+<img width="1155" alt="Screenshot 2024-05-19 at 8 50 52 PM" src="https://github.com/jhalep-miso/issues-automatizacion-pruebas/assets/158525971/f489dc23-3ab0-4df3-b038-5e2d317107c6">
+
+
 [`RandomGenerator`](https://github.com/jhalep-miso/issues-automatizacion-pruebas/blob/main/data-generators/src/random-generator.ts): Esta clase utiliza internamente la librería `@faker-js/faker`, de forma que para cada método de generación de datos se invoca una función de esta librería correspondiente al tipo de dato requerido.
 # Integración de los generadores de datos en Kraken
 Npm permite la utilización de [local paths](https://docs.npmjs.com/cli/v10/configuring-npm/package-json#local-paths) para acceder a un directorio local que contiene una librería. De esta forma podemos acceder a las clases de la librería de generación de datos.
