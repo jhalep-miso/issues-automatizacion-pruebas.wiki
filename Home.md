@@ -14,6 +14,9 @@ Descubre los 20 escenarios de pruebas que hemos desarrollado para garantizar la 
 ## Pros y Contras de las Herramientas Utilizadas
 En esta sección, te ofrecemos una visión general de las herramientas que hemos empleado en nuestro proyecto: Kraken y Playwright. Explorarás los aspectos positivos y negativos de cada herramienta, lo que te ayudará a comprender mejor su idoneidad para diferentes contextos y requisitos de prueba.
 
+## Entrega final proyecto
+En esta sección, podrás encontrar los link de acceso correspondientes a la estrategia de pruebas realizada en la entrega final y el inventario de pruebas manuales con el vínculo al reporte en la wiki de cada issue encontrado.
+
 Te invitamos a explorar cada sección y sumergirte en los detalles de nuestro proceso de automatización de pruebas. Si tienes alguna pregunta o comentario, no dudes en ponerte en contacto con nosotros.
 
 ¡Gracias por tu interés y apoyo en nuestro proyecto!
