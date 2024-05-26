@@ -45,3 +45,32 @@ Pros:
 Contras:
 1. La curva de aprendizaje es un poco alta, puede requerir un tiempo de aprendizaje significativo, especialmente para quienes no están familiarizados con las pruebas de regresión visual.
 2. Existe el riesgo de falsos positivos, donde _Backstop_ identifica incorrectamente un cambio visual como un problema cuando en realidad no lo es, lo que puede llevar a pérdidas de tiempo y la necesidad de una persona encargada de validar los resultados que arroja.
+
+
+## Pros y Contras de utilizar RIPuppet
+Pros:
+1. Permite la ejecución de pruebas de reconocimiento utilizando distintos tipos de navegadores
+2. Permite la detección de errores mediante el grafo generado
+3. Al ejecutarse directamente en Node.js permite fácilmente la depuración para identificar errores que afectan la ejecución del script
+4. Permite la generación de un reporte detallado de los estados explorados
+5. A partir de la cantidad de nodos que se pueden generar a partir de una url definida, se puede establecer una estimación de las ramificaciones que contiene y brindar un insumo adicional para realizar estimaciones de esfuerzo
+Contras:
+1. Se encuentra desactualizado, la versión reciente de playwright recomienda el uso de locators para las interacciones con la página
+2. Requiere revisión detallada para garantizar que la ejecución se lleve a cabo correctamente
+3. Si bien permite la utilización de un archivo de configuración puede que siga siendo poco flexible para la exploración de páginas con características especiales
+4. Puede tomar bastante tiempo en ejecutarse para niveles de profundidad grandes
+5. Carece de una documentación que permita entender de primera mano su funcionamiento sin sumergirse demasiado en el código
+6. Algunos de los errores detectados pueden ser falsas alarmas ya que pueden ser generados como consecuencia de la forma en la que el ripper interactúa con los elementos y que puede variar según el browser utilizado
+7. La replicabilidad de los errores de forma manual para su verificación es compleja por no decir que en la mayoría de casos imposible, ya que requiere ciertas condiciones como configuración del browser, velocidad de ejecución, vistas de transición, visibilidad de elementos, entre otros que dificultan la reproducción de estos escenarios
+
+## monkey-cypress
+Pros
+1. Es fácil de ejecutar y es rápido
+2. Genera un video y un reporte, lo cuál facilita un poco el proceso de replicar o depurar el error manualmente
+3. Al generar interacciones aleatorias, para un número suficientemente grande de eventos, el monkey puede generar una secuencia de eventos particular para lanzar un error que hubiera sido difícil generar manualmente por un humano
+
+Contras
+1. Muchos de los eventos del monkey simple son desperdiciados a una misma vista, o en transiciones cíclicas entre varias vistas, haciendo que la mayoría de las veces no haya una cobertura grande de toda la aplicación. Para solventar esto se debería tratar de lanzar los monkeys desde distintos URLs
+2. Aunque el smart-monkey no se atasca tanto tiempo en vistas particulares y falla más rápido que el monkey simple (es decir, utilizando una menor cantidad de eventos), se observó que hay un sesgo hacia los errores que encuentra o hacia vistas particulares. Incluso para semillas distintas, la mayoría de las ejecuciones resultaban al final en la misma vista con los mismos errores (que para este caso particular de pruebas, no eran errores de la aplicación particular, sino que eran interacciones inválidas con un formulario)
+3. Aunque la generación de reportes y videos hacen que la replicabilidad sea más fácil, es difícil hacer la reproducción manual del error ya que, en algunas ocasiones los reportes son muy largos y difíciles de leer. Como el monkey es más rápido que un humano y puede acceder a más elementos, es difícil que un humano los replique algunos de los errores que detecta.
+4. Hubo algunas veces durante el ejercicio que para una misma semilla, se obtienen diferentes errores o resultados, de pronto debido a la naturaleza no determinística de las pruebas. Sin embargo esta situación no fue tan frecuente durante este ejercicio
